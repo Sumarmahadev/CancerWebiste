@@ -39,7 +39,7 @@ Families facing cancer have to search in many places for screening camps, money 
 |---|---|
 | ![Home page](https://github.com/Sumarmahadev/CancerWebiste/blob/2200ff2a4ab14d269fc5d2df319fb75e063a1060/Backend/Images/home.png) | ![Camp finder](https://github.com/Sumarmahadev/CancerWebiste/blob/2200ff2a4ab14d269fc5d2df319fb75e063a1060/Backend/Images/camps%20(1).png) |
 | **Financial help** | **Ask for help** |
-| ![Scheme finder](screenshots/schemes.png) | ![Help assistant](https://github.com/Sumarmahadev/CancerWebiste/blob/2200ff2a4ab14d269fc5d2df319fb75e063a1060/Backend/Images/help.png) |
+| ![Scheme finder](https://github.com/Sumarmahadev/CancerWebiste/blob/23d655b5082dc6a584528c282f45b02b3ded4351/Backend/Images/schemes.png) | ![Help assistant](https://github.com/Sumarmahadev/CancerWebiste/blob/2200ff2a4ab14d269fc5d2df319fb75e063a1060/Backend/Images/help.png) |
 
 ## 🏗️ How it works
 
