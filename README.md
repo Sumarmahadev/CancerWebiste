@@ -157,4 +157,4 @@ python manage.py test
 
 ## 👤 Author
 
-**Raju**, Bangalore
+**Sumar Chimakode**, Bangalore
