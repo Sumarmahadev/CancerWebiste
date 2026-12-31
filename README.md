@@ -1,31 +1,77 @@
-# Cancer Care Network
+<div align="center">
 
-A web app that helps cancer patients and families find screening camps, financial help and blood donors.
+# 🎗️ Cancer Care Network
 
-> **Demo project.** It is not medical advice. Sample camps are not real events.
+**From "I'm worried" to "I'm getting help": screening camps, financial help and blood donors in one place.**
 
-## Features
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-A30000)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwindcss&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-| Feature | What it does |
+</div>
+
+> ⚠️ **Demo project.** It is not medical advice. Sample camps are not real events.
+
+---
+
+## 📌 The problem
+
+Families facing cancer have to search in many places for screening camps, money for treatment and blood donors. This app brings these together, with help in English, Kannada and Hindi.
+
+## ✨ Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🔐 | **Accounts** | Sign up, log in, password reset; patient, organiser and admin roles |
+| 🏥 | **Screening camps** | Search by city and date, book and cancel slots |
+| 📋 | **Organiser dashboard** | Add camps, view registrations, mark attendance |
+| 💰 | **Financial help** | Suggests government schemes to check |
+| 🩸 | **Donor matching** | Phone numbers are shared only after a donor accepts |
+| 💬 | **Ask for help** | Checked, pre-written answers matched by keyword |
+| 💊 | **My care** | Medicines and appointments |
+| 📊 | **Statistics** | Totals and camps by district, for admins |
+
+## 📸 Screenshots
+
+| Home | Screening camps |
 |---|---|
-| Accounts | Sign up, log in, password reset; patient, organiser and admin roles |
-| Screening camps | Search by city and date, book and cancel slots |
-| Organiser dashboard | Add camps, see registrations, mark attendance |
-| Financial help | Suggests government schemes to check |
-| Donor matching | Phone numbers are shared only after a donor accepts a verified request |
-| Ask for help | Keyword-based checked answers in English, Kannada and Hindi |
-| My care | Medicines and appointments |
-| Statistics | Totals and camps by district, for admins |
+| ![Home page](screenshots/home.png) | ![Camp finder](screenshots/camps.png) |
+| **Financial help** | **Ask for help** |
+| ![Scheme finder](screenshots/schemes.png) | ![Help assistant](screenshots/help.png) |
 
-## Tech stack
+## 🏗️ How it works
 
-- **Frontend:** React, Vite, Tailwind CSS, React Router
-- **Backend:** Django, Django REST Framework, Simple JWT
-- **Database:** SQLite
+```mermaid
+flowchart LR
+    U[Browser] --> R[React + Vite]
+    R -->|/api with JWT| D[Django REST Framework]
+    D --> DB[(SQLite)]
+    A[Administrator] -->|verifies camps and requests| D
+```
 
-## Run it locally
+## 📂 Project structure
 
-You need Python 3.12 or newer and Node.js 22 or newer. The commands below are for Windows Command Prompt.
+```
+CancerWebiste/
+├── Backend/
+│   ├── Cancer/        # settings and URLs
+│   ├── accounts/      # users, login, password reset
+│   ├── camps/         # camps, bookings, organiser dashboard
+│   ├── donors/        # donor matching
+│   ├── care/          # medicines and appointments
+│   └── core/          # contact, quotes, schemes, help assistant
+└── vite-project/
+    └── src/
+        ├── auth/        # login state
+        ├── components/  # shared parts
+        └── pages/       # one file per screen
+```
+
+## 🚀 Getting started
+
+You need **Python 3.12+** and **Node.js 22+**. Commands are for Windows Command Prompt.
 
 ### 1. Backend
 
@@ -45,8 +91,6 @@ ALLOWED_HOSTS=localhost,127.0.0.1
 FRONTEND_ORIGINS=http://localhost:5173
 ```
 
-Then:
-
 ```
 python manage.py migrate
 python manage.py createsuperuser
@@ -62,11 +106,33 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The admin panel is at http://localhost:8000/admin/.
+| Open | Address |
+|---|---|
+| Website | http://localhost:5173 |
+| Admin panel | http://localhost:8000/admin/ |
 
 Password reset links are printed in the Django terminal. No real email is sent.
 
-## Tests
+## 🔌 Main API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register/`, `/api/auth/login/` | Sign up and log in |
+| GET | `/api/camps/` | List camps |
+| POST | `/api/camps/<id>/book/` | Book a slot |
+| POST | `/api/schemes/check/` | Find schemes |
+| GET, PUT | `/api/donor/` | Donor profile and matching requests |
+| POST | `/api/blood-requests/` | Request blood or platelets |
+| POST | `/api/helper/ask/` | Ask a question |
+
+## 🔒 Security choices
+
+- Refresh token in an HttpOnly cookie; access token kept in memory
+- Rate limits on login and registration
+- Booking locks the camp record to prevent overbooking
+- Camps and blood requests need admin verification (sample camps are labelled)
+
+## 🧪 Tests
 
 ```
 cd Backend
@@ -75,19 +141,20 @@ python manage.py test
 
 30 backend tests cover login, booking, donor privacy, scheme matching and private care data.
 
-## Security choices
+## 🚧 Limitations
 
-- The refresh token is kept in an HttpOnly cookie; the access token stays in memory.
-- Login and registration are rate limited.
-- Booking locks the camp record to prevent overbooking.
-- Camps and blood requests need admin verification before others see them (sample camps are clearly labelled).
+- Not deployed yet
+- No automatic reminders or donor notifications
+- The help assistant matches keywords; it is not an AI chatbot
+- Health entries are not encrypted, so use test data only
+- Scheme rules and Kannada and Hindi text need review before real use
 
-## Limitations
+## 🛣️ Roadmap
 
-- Not deployed yet.
-- No automatic reminders or donor notifications.
-- Health entries are not encrypted: use test data only.
-- Scheme rules and Kannada and Hindi text need review before real use.
+- [ ] Deploy with PostgreSQL
+- [ ] Email verification and real email sending
+- [ ] Reminders and donor notifications
 
-## Author
-Sumar Chimacode
+## 👤 Author
+
+**Raju**, Bangalore
