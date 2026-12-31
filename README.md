@@ -90,5 +90,4 @@ python manage.py test
 - Scheme rules and Kannada and Hindi text need review before real use.
 
 ## Author
-
-Raju
+Sumar Chimacode
